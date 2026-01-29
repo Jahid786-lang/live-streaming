@@ -48,3 +48,70 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+# Live Battle Platform 🎥⚔️
+
+A real-time live battle streaming platform where two writers go live, audiences watch, send likes & gifts, and a winner is decided based on engagement.
+
+Tech Stack:
+- Frontend: Expo (React Native) + TypeScript
+- Navigation: React Navigation (Deep Linking Enabled)
+- Realtime: Socket.IO
+- Media (Next Phase): WebRTC / LiveKit
+- Architecture Goal: Scalable, Modular, Production Ready
+
+---
+
+## 🧱 High Level Architecture
+
+React Native App
+   |
+   | REST (Axios)
+   | WebSocket (Socket.IO)
+   v
+Node.js API  ── MongoDB
+   |
+   v
+LiveKit / WebRTC (Phase 2)
+   |
+   v
+Viewers (Low Latency Streaming)
+
+---
+
+## 📂 Frontend Folder Structure (Expo)
+
+src/
+├── api/ # Axios config & REST clients
+│ └── client.ts
+│
+├── sockets/ # Socket.IO client
+│ └── socket.ts
+│
+├── services/ # Business logic (battle, user, wallet)
+│ └── battle.service.ts
+│
+├── navigation/ # React Navigation + Deep Linking
+│ └── AppNavigator.tsx
+│
+├── screens/ # App screens
+│ ├── HomeScreen.tsx
+│ ├── CreateBattleScreen.tsx
+│ ├── BattleRoomScreen.tsx
+│ └── ResultScreen.tsx
+│
+├── components/ # Reusable UI components
+│ ├── ScoreBoard.tsx
+│ ├── LikeButton.tsx
+│ └── GiftAnimation.tsx
+│
+├── store/ # Global state (Zustand / Redux)
+│ └── battle.store.ts
+│
+├── hooks/ # Custom hooks
+│ └── useBattle.ts
+│
+├── utils/ # Helpers, constants
+│ └── constants.ts
+│
+└── App.tsx
